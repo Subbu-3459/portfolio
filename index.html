@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <style>
+    body {
+      padding-top: 56px;
+    }
+    .progress-bar {
+      background-color: #007bff;
+    }
+    .project-card:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">My Portfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="about" class="container my-5">
+    <h1>PALIVELA DIVYA TEJA SUBHRAMANYAM</h1>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container my-5">
+    <h2>About Me</h2>
+   
+    <p>Motivated and technically skilled Java Full Stack Developer with a solid foundation in HTML, CSS, JavaScript for 
+front-end development and Java, Python, and SQL for backend and database programming. Capable of 
+developing responsive user interfaces and integrating them with backend logic and databases. Strong 
+understanding of web development fundamentals, object-oriented programming, and database management. 
+Completed academic projects demonstrating practical application of full stack concepts. Eager to contribute to 
+innovative development teams and grow in a collaborative, agile-driven environment.</p>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="container my-5">
+    <h2>Projects</h2>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card project-card">
+          <!-- <img src="https://placehold.co/300x150" class="card-img-top" alt="Project 1" /> -->
+          <div class="card-body">
+            <h5 class="card-title">Project One</h5>
+            <p class="card-text">Interactive Quiz App</p>
+            <a href="./project1/index.html" class="btn btn-primary" target="_blank">View</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card project-card">
+          <!-- <img src="https://via.placeholder.com/300x150" class="card-img-top" alt="Project 2" /> -->
+          <div class="card-body">
+            <h5 class="card-title">Project Two</h5>
+            <p class="card-text">JavaScript-based interactive to-do list application.</p>
+            <a href="./project2/index.html" class="btn btn-primary" target="_blank">View</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card project-card">
+          <!-- <img src="https://via.placeholder.com/300x150" class="card-img-top" alt="Project 3" /> -->
+          <div class="card-body">
+            <h5 class="card-title">Project Three</h5>
+            <p class="card-text">Bootstrap styled landing page with modern UI.</p>
+            <a href="./project3/index.html" class="btn btn-primary" target="_blank">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="container my-5">
+    <h2>Skills</h2>
+    <div class="mb-3">
+      <label>HTML & CSS</label>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label>JavaScript</label>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label>Bootstrap</label>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">85%</div>
+      </div>
+    </div>
+
+        <div class="mb-3">
+      <label>Java</label>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="container my-5">
+    <h2>Contact Me</h2>
+    <form id="contactForm" novalidate>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name*</label>
+        <input type="text" class="form-control" id="name" required />
+        <div class="invalid-feedback">Please enter your name.</div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address*</label>
+        <input type="email" class="form-control" id="email" required />
+        <div class="invalid-feedback">Please enter a valid email address.</div>
+      </div>
+      <div class="mb-3">
+        <label for="message" class="form-label">Message*</label>
+        <textarea class="form-control" id="message" rows="4" required></textarea>
+        <div class="invalid-feedback">Please enter a message.</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  <script>
+    // Simple form validation
+    (function() {
+      'use strict';
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    })();
+  </script>
+
+</body>
+</html>

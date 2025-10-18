@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive To-Do List</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .header {
+      background-color: #4CAF50;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    .input-container {
+      display: flex;
+      margin-bottom: 20px;
+    }
+    #taskInput {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      font-size: 16px;
+    }
+    #addButton {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    #addButton:hover {
+      background-color: #45a049;
+    }
+    ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+    li {
+      padding: 12px;
+      background-color: #fff;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: background-color 0.2s;
+    }
+    li:hover {
+      background-color: #f9f9f9;
+    }
+    .task-content {
+      flex: 1;
+      cursor: pointer;
+    }
+    .completed {
+      text-decoration: line-through;
+      color: #888;
+    }
+    .delete-btn {
+      background-color: #f44336;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .delete-btn:hover {
+      background-color: #da190b;
+    }
+    .empty-message {
+      text-align: center;
+      color: #888;
+      font-style: italic;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>My To-Do List</h2>
+  </div>
+  <div class="input-container">
+    <input type="text" id="taskInput" placeholder="Add a new task...">
+    <button id="addButton">Add</button>
+  </div>
+  <ul id="taskList">
+    <li class="empty-message">No tasks yet. Add a task to get started!</li>
+  </ul>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const taskInput = document.getElementById('taskInput');
+      const addButton = document.getElementById('addButton');
+      const taskList = document.getElementById('taskList');
+      const emptyMessage = document.querySelector('.empty-message');
+      
+      // Load tasks from localStorage when page loads
+      loadTasks();
+      
+      // Add task when Add button is clicked
+      addButton.addEventListener('click', addTask);
+      
+      // Add task when Enter key is pressed in input field
+      taskInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          addTask();
+        }
+      });
+      
+      function addTask() {
+        const taskText = taskInput.value.trim();
+        
+        if (taskText === '') {
+          alert('Please enter a task!');
+          return;
+        }
+        
+        // Remove empty message if it exists
+        if (emptyMessage && emptyMessage.parentNode === taskList) {
+          taskList.removeChild(emptyMessage);
+        }
+        
+        // Create new task item
+        const li = document.createElement('li');
+        
+        const taskSpan = document.createElement('span');
+        taskSpan.textContent = taskText;
+        taskSpan.classList.add('task-content');
+        taskSpan.addEventListener('click', function() {
+          this.classList.toggle('completed');
+          saveTasks();
+        });
+        
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = 'Delete';
+        deleteButton.classList.add('delete-btn');
+        deleteButton.addEventListener('click', function() {
+          li.remove();
+          // Show empty message if no tasks remain
+          if (taskList.querySelectorAll('li').length === 0) {
+            taskList.appendChild(emptyMessage);
+          }
+          saveTasks();
+        });
+        
+        li.appendChild(taskSpan);
+        li.appendChild(deleteButton);
+        taskList.appendChild(li);
+        
+        // Clear input field
+        taskInput.value = '';
+        
+        // Save to localStorage
+        saveTasks();
+      }
+      
+      function saveTasks() {
+        const tasks = [];
+        document.querySelectorAll('.task-content').forEach(task => {
+          tasks.push({
+            text: task.textContent,
+            completed: task.classList.contains('completed')
+          });
+        });
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+      }
+      
+      function loadTasks() {
+        const savedTasks = localStorage.getItem('tasks');
+        if (savedTasks) {
+          const tasks = JSON.parse(savedTasks); // Corrected this line!
+          if (tasks.length > 0) {
+            // Remove empty message
+            if (emptyMessage && emptyMessage.parentNode === taskList) {
+              taskList.removeChild(emptyMessage);
+            }
+            
+            tasks.forEach(task => {
+              const li = document.createElement('li');
+              
+              const taskSpan = document.createElement('span');
+              taskSpan.textContent = task.text;
+              taskSpan.classList.add('task-content');
+              if (task.completed) {
+                taskSpan.classList.add('completed');
+              }
+              taskSpan.addEventListener('click', function() {
+                this.classList.toggle('completed');
+                saveTasks();
+              });
+              
+              const deleteButton = document.createElement('button');
+              deleteButton.textContent = 'Delete';
+              deleteButton.classList.add('delete-btn');
+              deleteButton.addEventListener('click', function() {
+                li.remove();
+                // Show empty message if no tasks remain
+                if (taskList.querySelectorAll('li').length === 0) {
+                  taskList.appendChild(emptyMessage);
+                }
+                saveTasks();
+              });
+              
+              li.appendChild(taskSpan);
+              li.appendChild(deleteButton);
+              taskList.appendChild(li);
+            });
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+    background: #f0f4fc;
+}
+.card {
+    border-radius: 16px;
+}
+.card-title {
+    color: #275dad;
+    font-weight: bold;
+}
+.btn-primary {
+    background-color: #275dad;
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #193c71;
+}
+a {
+    color: #275dad;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h3 class="card-title text-center mb-4">Signup</h3>
+                        <form id="signupForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                                <div class="invalid-feedback">Please enter your name.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" class="form-control" required>
+                                <div class="invalid-feedback">Enter a valid Email.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="tel" id="phone" class="form-control" pattern="[0-9]{10}" required>
+                                <div class="invalid-feedback">Enter a valid 10-digit phone number.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" id="password" class="form-control" minlength="8" required>
+                                <div class="invalid-feedback">Password must be at least 8 characters.</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a href="login.html">Already have an account? Log In</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS, Popper, and your JS -->
+    <script>
+        const signupForm = document.getElementById("signupForm");
+signupForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    let form = event.target;
+    let valid = true;
+
+    // Validate name
+    const name = form["name"];
+    if (!name.value.trim()) {
+        name.classList.add("is-invalid");
+        valid = false;
+    } else {
+        name.classList.remove("is-invalid");
+    }
+
+    // Validate email
+    const email = form["email"];
+    if (!email.value.match(/^\S+@\S+\.\S+$/)) {
+        email.classList.add("is-invalid");
+        valid = false;
+    } else {
+        email.classList.remove("is-invalid");
+    }
+
+    // Validate phone
+    const phone = form["phone"];
+    if (!phone.value.match(/^\d{10}$/)) {
+        phone.classList.add("is-invalid");
+        valid = false;
+    } else {
+        phone.classList.remove("is-invalid");
+    }
+
+    // Validate password
+    const password = form["password"];
+    if (password.value.length < 8) {
+        password.classList.add("is-invalid");
+        valid = false;
+    } else {
+        password.classList.remove("is-invalid");
+    }
+
+    if (valid) {
+        alert("Signup successful!");
+        form.reset();
+    }
+});
+
+    </script>
+</body>
+</html>
